@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Mirra — Hospedaje, Restaurante y Eventos</title>
+<meta name="description" content="Hotel Mirra: hospedaje, alimentos y bebidas, eventos y banquetes. Un lugar donde todo está resuelto antes de que lo pidas.">
+<link rel="icon" href="img/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   MARCA MIRRA — todo el color vive aquí
+   ================================================================ */
+:root{
+  --negro:    #050505;
+  --vino:     #6E1410;
+  --vino-osc: #401210;
+  --arena:    #E5D69C;
+  --marfil:   #F8F8EC;
+
+  --texto:    #171310;
+  --texto-2:  #6a6055;
+  --linea:    #e0dccb;
+
+  --f: 'Jost', -apple-system, 'Segoe UI', sans-serif;
+  --max: 1180px;
+  --gutter: clamp(20px, 5vw, 64px);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--marfil);color:var(--texto);font-family:var(--f);
+  font-weight:300;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+h1,h2,h3{font-weight:300;line-height:1.1;letter-spacing:-.025em}
+h1{font-size:clamp(2.8rem,6.5vw,5rem);font-weight:200}
+h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:200}
+h3{font-size:1.2rem;font-weight:400;letter-spacing:0}
+
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+section{padding:clamp(70px,9vw,120px) 0}
+
+.eyebrow{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--vino);margin-bottom:20px;font-weight:400}
+.lead{font-size:1.08rem;color:var(--texto-2);max-width:54ch}
+
+.btn{display:inline-block;padding:15px 38px;font-size:.72rem;letter-spacing:.2em;
+  text-transform:uppercase;border:1px solid var(--vino);background:var(--vino);
+  color:#fff;cursor:pointer;transition:.3s;font-family:var(--f);font-weight:400}
+.btn:hover{background:var(--vino-osc);border-color:var(--vino-osc)}
+.btn-claro{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-claro:hover{background:#fff;color:var(--negro);border-color:#fff}
+.btn-line{background:transparent;color:var(--texto);border-color:var(--linea)}
+.btn-line:hover{background:var(--negro);border-color:var(--negro);color:var(--marfil)}
+
+/* ---------- HEADER ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:100;padding:22px 0;transition:.35s}
+header.solido{background:rgba(248,248,236,.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--linea);padding:14px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.logo img{height:30px;width:auto;filter:invert(1);transition:filter .35s}
+header.solido .logo img{filter:none}
+.menu{display:flex;gap:34px;align-items:center}
+.menu a{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;transition:.3s;position:relative}
+header.solido .menu a{color:var(--texto)}
+.menu a::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:1px;background:currentColor;transition:width .3s}
+.menu a:hover::after{width:100%}
+.menu .btn{color:#fff;padding:12px 26px}
+.menu .btn::after{display:none}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px;z-index:110}
+.burger span{display:block;width:24px;height:1.5px;background:#fff;margin:6px 0;transition:.3s}
+header.solido .burger span{background:var(--texto)}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;
+  background:url('img/hero.jpg') center 42%/cover no-repeat;padding-bottom:clamp(52px,10vh,110px)}
+.hero::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(5,5,5,.78) 0%,rgba(5,5,5,.15) 58%,rgba(5,5,5,.5) 100%)}
+.hero .wrap{position:relative;z-index:2;color:#fff;width:100%}
+.hero .eyebrow{color:var(--arena)}
+.hero h1{max-width:13ch}
+.hero p{max-width:42ch;margin:24px 0 36px;color:rgba(255,255,255,.85)}
+.acciones{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------- BARRA DE RESERVA ---------- */
+.reserva{position:relative;z-index:3;margin:-42px auto 0;max-width:var(--max);padding-inline:var(--gutter)}
+.caja{background:var(--marfil);border:1px solid var(--linea);box-shadow:0 20px 50px rgba(5,5,5,.14);
+  display:grid;grid-template-columns:repeat(3,1fr) auto}
+.campo{padding:18px 24px;border-right:1px solid var(--linea);display:flex;flex-direction:column;gap:4px}
+.campo label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--texto-2)}
+.campo input,.campo select{border:0;background:none;font-family:var(--f);font-size:.95rem;
+  color:var(--texto);outline:none;width:100%;font-weight:400}
+.caja .btn{border:0;padding-inline:32px}
+
+/* ---------- PILARES ---------- */
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+.pilar{border-top:1px solid var(--linea);padding-top:26px}
+.pilar h3{margin-bottom:10px}
+.pilar p{font-size:.95rem;color:var(--texto-2)}
+
+/* ---------- BLOQUES 2 COLUMNAS ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.foto{background-size:cover;background-position:center}
+.lista{list-style:none;margin:28px 0 34px}
+.lista li{font-size:.95rem;color:var(--texto-2);padding:11px 0 11px 20px;position:relative;border-bottom:1px solid var(--linea)}
+.lista li::before{content:'';position:absolute;left:0;top:22px;width:8px;height:1px;background:var(--vino)}
+
+/* ---------- GASTRONOMÍA ---------- */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.trio .foto{aspect-ratio:3/4}
+.horarios{display:flex;gap:40px;flex-wrap:wrap;margin-top:32px}
+.horarios div span{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--texto-2)}
+.horarios div strong{font-weight:400;font-size:1.05rem}
+
+/* ---------- EVENTOS ---------- */
+.eventos{background:#F1ECE0}
+.eventos .linea-fina{border-top:1px solid #d9d0b9}
+.firma{text-align:center;margin-bottom:46px}
+.firma img{height:clamp(74px,9vw,112px);width:auto;margin:0 auto 26px;opacity:.9}
+.firma .lead{margin-inline:auto}
+.pano{width:100%;aspect-ratio:1080/495;background:url('img/eventos.jpg') center/cover;margin-bottom:12px}
+.mosaico{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mosaico .foto{aspect-ratio:3/4}
+.salones{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #d9d0b9;margin-top:58px}
+.salon{padding:30px 26px 30px 0;border-right:1px solid #d9d0b9}
+.salon:last-child{border-right:0}
+.salon .cap{font-size:2.5rem;font-weight:200;color:var(--vino);line-height:1;display:block;margin-bottom:12px}
+.salon h3{margin-bottom:6px}
+.salon p{font-size:.88rem;color:var(--texto-2)}
+
+/* ---------- CONTACTO ---------- */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--texto-2);margin-bottom:8px}
+.form input,.form select,.form textarea{width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--linea);
+  background:none;font-family:var(--f);font-size:1rem;color:var(--texto);outline:none;transition:.3s;font-weight:300}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--vino)}
+.form textarea{resize:vertical;min-height:80px}
+.datos{display:grid;gap:22px;margin-top:34px}
+.datos span{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--texto-2);margin-bottom:4px}
+.datos a,.datos p{font-size:1.05rem}
+.nota{font-size:.78rem;color:var(--texto-2)}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--vino-osc);color:rgba(248,248,236,.7);padding:64px 0 32px;font-size:.92rem}
+footer .logo img{height:26px;filter:invert(1);margin-bottom:18px}
+.pie{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;padding-bottom:44px}
+footer h4{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--arena);
+  margin-bottom:16px;font-weight:400}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a:hover{color:var(--arena)}
+.pie-bajo{border-top:1px solid rgba(255,255,255,.14);padding-top:22px;display:flex;
+  justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.76rem;opacity:.65}
+
+.rev{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.rev.on{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .duo,.form,.pilares{grid-template-columns:1fr}
+  .duo .foto{aspect-ratio:4/3 !important}
+  .caja{grid-template-columns:1fr 1fr}
+  .campo{border-right:0;border-bottom:1px solid var(--linea)}
+  .caja .btn{grid-column:1/-1;width:100%}
+  .salones{grid-template-columns:1fr 1fr}
+  .salon{padding-right:20px;border-bottom:1px solid #d9d0b9}
+  .salon:nth-child(2n){border-right:0}
+  .mosaico{grid-template-columns:repeat(3,1fr)}
+  .pie{grid-template-columns:1fr 1fr}
+  .menu{position:fixed;inset:0;background:var(--negro);flex-direction:column;justify-content:center;
+    gap:28px;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+  .menu.abierto{transform:none}
+  .menu a,header.solido .menu a{color:#fff;font-size:1rem}
+  .burger{display:block}
+  .menu-on .burger span,header.solido .menu-on .burger span{background:#fff}
+}
+@media(max-width:560px){
+  .caja{grid-template-columns:1fr}
+  .trio{grid-template-columns:1fr 1fr}
+  .trio .foto:first-child{grid-column:1/-1;aspect-ratio:4/3}
+  .mosaico{grid-template-columns:1fr 1fr}
+  .pie{grid-template-columns:1fr}
+  .acciones .btn{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="head">
+  <div class="wrap nav">
+    <a href="#inicio" class="logo" aria-label="Hotel Mirra"><img src="img/logo.png" alt="Hotel Mirra"></a>
+    <nav class="menu" id="menu">
+      <a href="#hospedaje">Hospedaje</a>
+      <a href="#gastronomia">Restaurante</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#reservar" class="btn">Reservar</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <p class="eyebrow">Hospedaje · Restaurante · Eventos</p>
+    <h1>Un momento fuera del ruido.</h1>
+    <p>Descanso, buena mesa y celebraciones bien organizadas. En Mirra todo está resuelto antes de que lo pidas.</p>
+    <div class="acciones">
+      <a href="#reservar" class="btn">Reservar habitación</a>
+      <a href="#eventos" class="btn btn-claro">Cotizar evento</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESERVA ===== -->
+<div class="reserva" id="reservar">
+  <form class="caja" id="formReserva">
+    <div class="campo"><label for="in">Llegada</label><input type="date" id="in" required></div>
+    <div class="campo"><label for="out">Salida</label><input type="date" id="out" required></div>
+    <div class="campo"><label for="hue">Huéspedes</label>
+      <select id="hue"><option>1 huésped</option><option selected>2 huéspedes</option>
+        <option>3 huéspedes</option><option>4 huéspedes</option><option>Grupo (5 o más)</option></select></div>
+    <button class="btn" type="submit">Ver disponibilidad</button>
+  </form>
+</div>
+
+<!-- ===== CONFIANZA ===== -->
+<section>
+  <div class="wrap">
+    <div class="pilares">
+      <div class="pilar rev"><h3>Sin sorpresas</h3>
+        <p>Tarifa final desde el primer clic y cancelación flexible hasta 48 horas antes de tu llegada.</p></div>
+      <div class="pilar rev"><h3>Una sola persona al mando</h3>
+        <p>Grupos y empresas reciben un coordinador asignado. Un teléfono, respuesta el mismo día hábil.</p></div>
+      <div class="pilar rev"><h3>Atención de verdad</h3>
+        <p>Recepción y seguridad 24 horas, cocina propia y limpieza con protocolo verificado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOSPEDAJE ===== -->
+<section id="hospedaje">
+  <div class="wrap duo">
+    <div class="foto rev" style="background-image:url('img/habitacion.jpg');aspect-ratio:4/5"></div>
+    <div class="rev">
+      <p class="eyebrow">Hospedaje</p>
+      <h2>El tipo de cama que hace más fácil quedarse.</h2>
+      <ul class="lista">
+        <li>Habitaciones con cama king o dos individuales</li>
+        <li>Desayuno y wifi de alta velocidad incluidos</li>
+        <li>Escritorio de trabajo y aire acondicionado</li>
+        <li>Alberca, estacionamiento y late check-out</li>
+      </ul>
+      <a href="#reservar" class="btn">Ver disponibilidad</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GASTRONOMÍA ===== -->
+<section id="gastronomia" style="background:#fff">
+  <div class="wrap">
+    <div class="duo" style="align-items:end">
+      <div class="rev">
+        <p class="eyebrow">Alimentos y bebidas</p>
+        <h2>De nuestra cocina a tu mesa.</h2>
+      </div>
+      <p class="lead rev">Cocina mexicana y de autor, desayuno buffet y servicio a la habitación. Abierto también para comensales externos.</p>
+    </div>
+
+    <div class="trio rev">
+      <div class="foto" style="background-image:url('img/gastro.jpg')"></div>
+      <div class="foto" style="background-image:url('img/cocina.jpg')"></div>
+      <div class="foto" style="background-image:url('img/desayuno.jpg')"></div>
+    </div>
+
+    <div class="horarios rev">
+      <div><span>Restaurante</span><strong>7:00 – 23:00</strong></div>
+      <div><span>Bar</span><strong>17:00 – 01:00</strong></div>
+      <div><span>Room service</span><strong>24 horas</strong></div>
+      <div><a href="#contacto" class="btn btn-line">Reservar mesa</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EVENTOS ===== -->
+<section class="eventos" id="eventos">
+  <div class="wrap">
+    <div class="firma rev">
+      <img src="img/logo-script.png" alt="Hôtel Mirra">
+      <p class="eyebrow">Eventos y banquetes</p>
+      <h2>Celebraciones que se quedan.</h2>
+      <p class="lead" style="margin-top:20px">Bodas, convenciones, juntas de consejo y comidas de empresa. Coordinador dedicado, montaje incluido y cotización cerrada en 48 horas.</p>
+    </div>
+
+    <div class="pano rev"></div>
+
+    <div class="mosaico rev">
+      <div class="foto" style="background-image:url('img/ev-brindis.jpg')"></div>
+      <div class="foto" style="background-image:url('img/ev-mesa.jpg')"></div>
+      <div class="foto" style="background-image:url('img/ev-flores.jpg')"></div>
+      <div class="foto" style="background-image:url('img/ev-servicio.jpg')"></div>
+      <div class="foto" style="background-image:url('img/ev-postre.jpg')"></div>
+    </div>
+
+    <div class="salones rev">
+      <div class="salon"><span class="cap">300</span><h3>Salón principal</h3><p>Banquete, boda o convención</p></div>
+      <div class="salon"><span class="cap">80</span><h3>Terraza</h3><p>Cocteles y ceremonias</p></div>
+      <div class="salon"><span class="cap">24</span><h3>Sala de juntas</h3><p>Reuniones ejecutivas</p></div>
+      <div class="salon"><span class="cap">10+</span><h3>Tarifa corporativa</h3><p>Convenio y facturación</p></div>
+    </div>
+
+    <div style="text-align:center;margin-top:52px">
+      <a href="#contacto" class="btn rev">Solicitar cotización</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto">
+  <div class="wrap duo" style="align-items:start">
+    <div class="rev">
+      <p class="eyebrow">Contacto</p>
+      <h2>Cuéntanos qué necesitas.</h2>
+      <p class="lead" style="margin-top:18px">Respondemos toda solicitud el mismo día hábil.</p>
+      <div class="datos">
+        <div><span>Teléfono</span><a href="tel:+520000000000">+52 (000) 000 0000</a></div>
+        <div><span>Correo</span><a href="mailto:reservas@hotelmirra.com">reservas@hotelmirra.com</a></div>
+        <div><span>Dirección</span><p>Av. Principal 000, Centro<br>Ciudad, Estado, México</p></div>
+      </div>
+    </div>
+
+    <form class="form rev" id="formContacto">
+      <div><label for="n">Nombre</label><input id="n" type="text" required></div>
+      <div><label for="e">Correo</label><input id="e" type="email" required></div>
+      <div><label for="t">Teléfono</label><input id="t" type="tel"></div>
+      <div><label for="s">Me interesa</label>
+        <select id="s">
+          <option>Hospedaje</option>
+          <option>Grupo o convenio empresarial</option>
+          <option>Boda o celebración</option>
+          <option>Convención o junta</option>
+          <option>Restaurante</option>
+        </select></div>
+      <div class="full"><label for="m">Mensaje</label>
+        <textarea id="m" placeholder="Fechas, número de personas, lo que tengas en mente."></textarea></div>
+      <div class="full"><button class="btn" type="submit">Enviar solicitud</button>
+        <p class="nota" style="margin-top:14px">Tus datos se usan únicamente para atender esta solicitud.</p></div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="pie">
+      <div>
+        <div class="logo"><img src="img/logo.png" alt="Hotel Mirra"></div>
+        <p style="max-width:32ch">Hospedaje, restaurante y eventos. Reserva directa siempre al mejor precio.</p>
+      </div>
+      <div><h4>Hotel</h4><ul>
+        <li><a href="#hospedaje">Hospedaje</a></li>
+        <li><a href="#gastronomia">Restaurante</a></li>
+        <li><a href="#eventos">Eventos y banquetes</a></li>
+      </ul></div>
+      <div><h4>Contacto</h4><ul>
+        <li><a href="tel:+520000000000">+52 (000) 000 0000</a></li>
+        <li><a href="mailto:reservas@hotelmirra.com">reservas@hotelmirra.com</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul></div>
+    </div>
+    <div class="pie-bajo">
+      <span>© 2026 Hotel Mirra</span>
+      <span><a href="#">Aviso de privacidad</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const head=document.getElementById('head');
+addEventListener('scroll',()=>head.classList.toggle('solido',scrollY>60));
+
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{
+  const a=menu.classList.toggle('abierto');
+  document.body.classList.toggle('menu-on',a);
+  burger.setAttribute('aria-expanded',a);
+  document.body.style.overflow=a?'hidden':'';
+});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  menu.classList.remove('abierto');document.body.classList.remove('menu-on');document.body.style.overflow='';
+}));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}
+}),{threshold:.12});
+document.querySelectorAll('.rev').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el);});
+
+const hoy=new Date().toISOString().split('T')[0];
+document.getElementById('in').min=hoy;
+document.getElementById('out').min=hoy;
+
+document.getElementById('formReserva').addEventListener('submit',e=>{
+  e.preventDefault();alert('Aquí se conecta tu motor de reservas.');
+});
+document.getElementById('formContacto').addEventListener('submit',e=>{
+  e.preventDefault();alert('Solicitud enviada. Aquí se conecta tu correo o CRM.');
+});
+</script>
+</body>
+</html>
